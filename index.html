@@ -13,39 +13,25 @@
 </head>
 <body>
   <header>
-    <div class="intro">
-      <p class="eyebrow">BLUEBIKES / MARCH 2024</p>
-      <h1>Boston Bike Traffic<span aria-hidden="true">↗</span></h1>
-      <p class="description">A city in motion. Explore where rides begin and end across Boston and Cambridge.</p>
-    </div>
-    <div class="time-control">
-      <label for="time-slider">Explore a time of day</label>
-      <div class="time-display" aria-live="polite"><time id="selected-time" hidden></time><em id="any-time">(any time)</em></div>
-      <input id="time-slider" type="range" min="-1" max="1440" step="1" value="-1" disabled aria-describedby="window-note">
-      <div class="slider-labels"><span>All times</span><span>Noon</span><span>Midnight</span></div>
-      <p id="window-note">Arrivals and departures within ±1 hour. Boston local time.</p>
-    </div>
+    <h1>🚴 Bikewatching</h1>
+    <label class="time-filter">
+      Filter by time:
+      <input id="time-slider" type="range" min="-1" max="1440" step="1" value="-1" disabled aria-label="Filter by time">
+      <span class="time-display" aria-live="polite"><time id="selected-time" hidden></time><em id="any-time">(any time)</em></span>
+    </label>
   </header>
   <main>
-    <section class="map-frame" aria-label="Interactive Bluebikes traffic map">
-      <div class="map-topline"><span><span class="live-dot" aria-hidden="true"></span> BOSTON &amp; CAMBRIDGE</span><span id="data-summary" role="status">Loading map and trip data…</span></div>
-      <div id="map" aria-label="Map of Boston and Cambridge"></div>
-      <p id="map-error" role="alert" hidden></p>
-      <noscript>This map requires JavaScript.</noscript>
-    </section>
-    <div class="map-key">
-      <div class="legend" aria-label="Station traffic flow legend">
-        <span class="legend-label">Station flow</span>
-        <span><i class="swatch departures"></i>More departures</span>
-        <span><i class="swatch balanced"></i>Balanced</span>
-        <span><i class="swatch arrivals"></i>More arrivals</span>
-      </div>
-      <span class="lane-key"><i></i>Bike lanes</span>
+    <p id="data-summary" role="status">Loading map and trip data…</p>
+    <div id="map" aria-label="Bluebikes traffic in Boston and Cambridge"></div>
+    <p id="map-error" role="alert" hidden></p>
+    <noscript>This map requires JavaScript.</noscript>
+    <div class="legend" aria-label="Station traffic flow legend">
+      <span>Legend:</span>
+      <span><i class="swatch departures"></i>More departures</span>
+      <span><i class="swatch balanced"></i>Balanced</span>
+      <span><i class="swatch arrivals"></i>More arrivals</span>
     </div>
-    <p class="reading-note">Circle area shows station traffic; color shows the departure share. Balanced means roughly one-third to two-thirds departures. Hover for exact counts. Drag to pan and scroll or use +/− to zoom.</p>
-    <p class="reading-note">Some historical station IDs are absent from the supplied station snapshot; only matching station events appear. Traffic counts station events: one ride can contribute a departure and an arrival. Filtered circles use a larger radius range for readability; compare sizes within a view.</p>
   </main>
-  <footer><a href="https://rjbassig.github.io/portfolio/">Randall Bassig / DSC 106</a><span>Data: <a href="https://dsc106.com/labs/lab07/">Bluebikes via DSC 106</a> · <a href="https://data.boston.gov/">Boston</a> · <a href="https://data.cambridgema.gov/Public-Works/Bike-Facilities/9aey-9g9p">Cambridge</a></span></footer>
   <aside id="station-tooltip" hidden><strong id="tooltip-name"></strong><span id="tooltip-total"></span><dl><dt>Departures</dt><dd id="tooltip-departures"></dd><dt>Arrivals</dt><dd id="tooltip-arrivals"></dd></dl></aside>
 </body>
 </html>

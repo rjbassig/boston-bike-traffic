@@ -136,8 +136,7 @@ map.on('load', async () => {
         .attr('aria-label', d => `${d.name}: ${number(d.totalTraffic)} trips, ${number(d.departures)} departures, ${number(d.arrivals)} arrivals`)
         .sort((a, b) => b.totalTraffic - a.totalTraffic);
       circles.select('title').text(d => `${d.name}\n${number(d.totalTraffic)} trips (${number(d.departures)} departures, ${number(d.arrivals)} arrivals)`);
-      const eventCount = d3.sum(filteredStations, d => d.totalTraffic);
-      summary.textContent = `${number(stations.length)} stations · ${number(eventCount)} station events${timeFilter === -1 ? ` · ${number(trips.length)} rides` : ''}`;
+      summary.hidden = true;
       if (hoveredId) renderTooltip(currentStations.get(hoveredId));
       updatePositions();
     }
