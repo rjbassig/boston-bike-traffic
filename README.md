@@ -9,6 +9,10 @@ DSC 106 Lab 7: Mapbox GL JS 2.15.0 with a D3 7.9.0 SVG station overlay.
 
 Run `npm start` (or `python3 -m http.server 8766`) and open http://localhost:8766/. No npm dependencies or build step. Run `npm test` for the traffic-aggregation boundary checks.
 
+## Use the map
+
+Move **Filter by time** to compare traffic in the two-hour window around the selected Boston time. Move the slider all the way left to **(any time)** to reset to the full March 2024 dataset. Hover over a station or focus it with the keyboard to see its arrival and departure counts.
+
 ## Data and attribution
 
 - Stations: https://dsc106.com/labs/lab07/data/bluebikes-stations.json — 453 stations under `data.stations`, with `short_name`, `lon`, `lat`, and `name`.
